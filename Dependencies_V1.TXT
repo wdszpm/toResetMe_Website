@@ -2,7 +2,7 @@ DEPENDENCY RECORD (DRAFT - prep lane, not operator-facing final)
 App: toResetMe_Website
 Repo: toResetMe_Website
 Sources read:
-  - Census: /home/hatch/workspace/Github_Analysis_V1/Census/toResetMe_Website.JSON (2 files listed)
+  - Census: toResetMe_Website.JSON (2 files listed)
   - Remote code via GitHub API (read-only): 1 program file read through the git blob API (toResetMe_Home_And_Webchat_V28.HTML, 7,449,274 bytes, 18,062 lines - over the Contents API size cap, so the blob road was used); README.md also read
 
 LIBRARIES:
