@@ -1,0 +1,22 @@
+DEPENDENCY RECORD (DRAFT - prep lane, not operator-facing final)
+App: toResetMe_Website
+Repo: toResetMe_Website
+Sources read:
+  - Census: /home/hatch/workspace/Github_Analysis_V1/Census/toResetMe_Website.JSON (2 files listed)
+  - Remote code via GitHub API (read-only): 1 program file read through the git blob API (toResetMe_Home_And_Webchat_V28.HTML, 7,449,274 bytes, 18,062 lines - over the Contents API size cap, so the blob road was used); README.md also read
+
+LIBRARIES:
+  - stdlib only - no external library imports proven in the program file read; the page is self-contained (inline script and style)
+  - external resources named in code (not library imports): Google Fonts stylesheet (evidence: toResetMe_Home_And_Webchat_V28.HTML:4), Google Tag Manager script (evidence: toResetMe_Home_And_Webchat_V28.HTML, googletagmanager.com/gtm.js reference)
+
+COMPANION APPLICATIONS:
+  - Web_Chat (named in code, evidence: the file name itself, toResetMe_Home_And_Webchat_V28.HTML, carries the webchat page in the same file)
+
+MODELS:
+  - none - this app loads no model named in its code or records (an '.onnx' string at line 15856 stands inside bundled library code as a backend name, not a model file this app loads)
+
+PROGRAMS CALLED:
+  - none proven - no external program invocation found in the program file read
+
+UNPROVEN:
+  - library versions not shown as pinned above were not pinned anywhere in the code or manifests read - not guessed
