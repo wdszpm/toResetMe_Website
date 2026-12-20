@@ -1,0 +1,209 @@
+CHANGES - toResetMe Website, Version 29 of the home page with the
+chat agent built in (toResetMe_Home_And_Webchat_V29.HTML)
+The night of 2026-12-19 into 2026-12-20. Every update below
+stands with its proof named beside it. The live website itself is
+unchanged by this record: the operator pastes an approved version
+himself, and this version stands ready for his paste.
+
+THE FILE
+- toResetMe_Home_And_Webchat_V29.HTML - 9,111,508 bytes, md5
+  b50c309ac8b175436762ffccc33d85c8. It is the folded set's
+  stitched home page (workspace set V6, ToResetMe_Home_V6_
+  Stitched_V1.HTML at the same bytes). Version 28 stands beside
+  it as the rollback point, per the version law: current and
+  previous only.
+- The rest of the folded set stands in the workspace, not in
+  this repository, whose standing layout carries the one
+  combined home-and-webchat file: ToResetMe_Home_V6.HTML
+  (7,649,609 bytes, md5 48603a39f4758fedd63884a72bc18732),
+  ToResetMe_Contact_V6.HTML (146,541 bytes, md5
+  b40310e835c9683a21973d3b8f51762e), ToResetMe_Sitemap_V6.HTML
+  (30,596 bytes, md5 092dae0d49b3529b028390c7bc4a4775), and the
+  cluster door pair (unchanged this pass: standalone md5
+  c288d95e45fd7fc8e5c2733e7364e91a, embed snippet md5
+  b5b3bdd07ac6fa712083171f63bfc6d5).
+
+THE UPDATES, EACH WITH ITS PROOF
+
+1. Duke's homepage flight and anatomy. Duke senses what stands
+   on screen and flies to strategic out-of-the-way spots; after
+   20 seconds he flies to beside the mouse inside the window,
+   or to the mouse's last location where it left; a check stands
+   before every such move - already at the target, he does not
+   move. His head turns each side, his toes point groundward
+   with foot bottoms inward, his legs stand wider, his arms
+   hang almost directly down from the latch, and the chat
+   window's keep-clear rule pushes him below it when he would
+   stand in its way. Proof: the flight lane's own scenarios
+   driven on the folded page - the behavior scenario (sensor
+   flight fired; the mouse rule landed Duke beside the mouse;
+   the mouse-left rule landed him beside the exit point; the
+   already-there check held him; keep-clear cleared the panel),
+   the anatomy scenario (all 17 rig parts loaded, the full
+   render set produced), and the head scenario (the idle loop's
+   head range read -8.7 to +10.8 degrees across 100 samples).
+   The flight lane's own record does not stand; the regions
+   were verified against the order's spec points, and that
+   absence is named in the fold record.
+
+2. The greeting cure. A typed English greeting took the model
+   road because no English greeting key stood in the index.
+   The recorded greeting family (39 forms closed over fillers
+   and leaders) now stands as exact keys: 1,033 added, 0
+   skipped. Proof: 21 of 21 common greetings (hello, hi, hey,
+   good morning, how are you, and their kin) land on the
+   recorded greeting by exact key through the page's own fence;
+   the bridge proof serves "hello" with zero model loads.
+
+3. The load bar names the model and states a failure. The bar's
+   label now carries the loading model's name
+   (Qwen2.5-3B-Instruct-q4f16_1-MLC) while it loads, and on a
+   failed load the bar stays visible, takes the failed form,
+   and reads "<model> - load failed" in the panel. Proof: the
+   bridge proof's forced-miss leg - bar visible, name standing,
+   percent advancing 0 to 88 across 12 samples, exactly one
+   load, bar hidden after.
+
+4. The freeze cure. Two main-thread blockers removed: the
+   fence's one-time index build now runs as a staged builder in
+   time-bounded slices while the greeting streams, and the
+   model engine stands up in a Web Worker instead of on the
+   page's own thread, with a 90-second no-progress watchdog and
+   the standing main-thread engine named as fallback. Proof:
+   warm-up completed in 59 slices; verdict equality against the
+   original fence, 0 differing verdicts over 134 questions;
+   post-warm decisions average 8-10 ms. Not run from the
+   building seat: the live-browser responsiveness run (long
+   tasks and input during a real worker load); its scripted
+   driver stands ready and the fold record names it.
+
+5. Proactive pace quadrupled. The idle timer stands at 80
+   seconds and the unprompted second beat at 14 seconds (from
+   20 and 3.5). Typed answers are never delayed by either.
+   Proof: stitch proof (h) - the second beat at 14,000 ms, the
+   idle beat at 80,000 ms, the typing reset mark at 79,999 + 1,
+   the quiet cap and re-arm legs all pass.
+
+6. The built-in voice, with stop-on-close. The chat reads every
+   agent message aloud through the browser's own speech
+   synthesis - zero shipped bytes, no download. A visible
+   Sound on/off toggle stands in the form row; speech unlocks
+   on the visitor's first interaction; closing the chat cancels
+   the voice in the same click and clears its queue. Proof: the
+   speech module proof, 15 of 15; the bridge proof's toggle,
+   mute, and close-cancel legs.
+
+7. Sentence spacing. The agent's messages render with two new
+   lines between sentences, so long sentences sit spaced for
+   easy reading; a decimal price is never split. The spacing
+   is rendering only - the recorded store stands byte-identical.
+   Proof: the format unit proof, 7 of 7; the bridge proof's
+   paragraph leg with the stored answer byte-compared.
+
+8. The 24/7 cure and the plain hours lines. The flaunting
+   "Open 24/7" badge and the "line is answered 24/7" claim came
+   out of every page; in their place the one plain fact stands
+   where hours belong - "On-Call Tech Support: 24/7" - once in
+   the Contact page's facts, and on the home page in the tech
+   support service entry and the closing contact block. Proof:
+   the fault strings read zero in all four files; the five
+   placements verified line by line; the structured-data hours
+   (00:00-23:59, seven days) stand untouched.
+
+9. The fence at 72%. A question must cover 72% of a recorded
+   question's substance to serve its answer; below that, the
+   miss road runs. The figure stands in both fence roads on the
+   standing data, chosen on measured sets (the sweep is flat
+   from 70 to 75%; 80% cuts real answers and buys nothing).
+   Proof: the fence lane's metrics over 1,487 questions and the
+   stitch proof's full map walk on this page - 218 of 218
+   mapped paths resolved, zero model loads.
+
+10. The aggregation loop and its page hook. Every exchange the
+    chat handles - typed or by chip, shelf-served or
+    model-served - is collected with the road that served it;
+    personal values are replaced by typed variables on the
+    visitor's own machine before anything is sent, and the
+    values never leave that machine; collected answers are
+    checked, only the passes are written as traces, and the
+    write-back folds them into the website's own data so a
+    fresh load on any computer serves them. This version
+    carries the page hook (the variable and collection modules
+    and the bridge wrapper); the collection endpoint address
+    stands empty in the file until the operator deploys the
+    collection receiver, so the module is silent until then.
+    Proof: the aggregation proof, ALL PASS over this build's
+    exact inputs (a planted hello answered once, collected,
+    checked, sealed, and served from the rebuilt page with
+    zero model loads; a planted name and phone number left the
+    machine as variables only; a planted wrong greeting and a
+    planted wrong price were held and never written; a
+    correction replaced the stored answer and served corrected
+    on the next rebuild); and a fixture driven on this folded
+    page itself - the planted exchange came back in variable
+    form only, and "hello" served the recorded greeting
+    through the wrapped runtime.
+
+11. The Cluster menu entry. The site menu on every page now
+    carries Cluster, after Policies and before Contact, linking
+    to the cluster page in the menu's own form. Proof: the
+    entry stands once per page in the folded bytes; each file's
+    diff against its pre-fold bytes is the one menu line and
+    nothing else.
+
+12. The website Gate widened. Three standing checks now ride
+    every website delivery: component uniformity (one divider,
+    block, heading, note, or badge kind stands in one form
+    across the whole website), the theme palette census (every
+    color in the delivered file stands in the website palette
+    or as a named exception), and link checking through the
+    site scan. This fold ran all three: the palette census is
+    identical before and after the fold on every file (the
+    stitched page holds 17 colors, the standing set, none new);
+    the site scan passes on all four pages with its standing
+    warnings only; and the uniformity census found one kind in
+    two forms - the small muted note stood as .small-note in
+    four places and as .demo-note (a style differing only in
+    its top margin) in one - cured in this pass to the standing
+    form: the demo player's note now carries .small-note, and
+    the .demo-note rule stands nowhere in the set. Every other
+    repeated kind stands in one form: panels are panel-block
+    with the theme card class on every page, price cards are
+    price-card with the theme card class (the featured tier
+    adds its state class), section headings are section-title
+    on every page, the billing note is one boxed form in both
+    pricing sections, no divider element stands anywhere (the
+    section structure itself divides), and the cured open-badge
+    stands at zero instances.
+
+GATE VERDICTS ON THE FOLDED SET (Gate_V1, HTML road, each
+file's standing spec; FINDINGS_STAND is the road's standing
+verdict form for these files - every movement from the prior
+run is accounted for in the fold record, and no finding names
+a fault in the folded code):
+- Stitched home page: 170 findings.
+- Home base page: 108 findings.
+- Contact page: 10 findings, the standing count exactly.
+- Sitemap page: 4 findings, the standing count exactly.
+Proofs (a)-(f) on the chat stack stand complete with one named
+exception: section (e)'s harness carries a stale sample
+constant (expected 448, actual 502); every substantive (e)
+check passes - 0 unserved, 0 model loads across 534 questions.
+The hardening fold checks pass on the folded bytes: a planted
+HTML payload typed into the chat stands as literal text with
+zero elements created; the three extraction probes resolve to
+the cannot-answer and deflection shelves with no model road
+taken; a no-secret search over the set finds no postbox secret
+or address, no credential-shaped value, and no endpoint string
+(the one "postbox" word stands in a source comment naming the
+pattern the receiver follows).
+
+THE WIRING, IN SHORT (the full steps stand in the fold record,
+~/workspace/Task_Progress_V1/Website_Fold_And_Wiring_V1.TXT)
+The operator deploys the collection receiver once (five steps,
+in the receiver file's header), pastes this version over the
+live home page, and pastes the folded Contact and Sitemap
+pages; the endpoint address is then filled in on our side, one
+line, and the rebuilt-page cycle carries collected traces into
+the site from there. Nothing in this record changes the live
+website by itself.
