@@ -1,0 +1,1246 @@
+<!-- toResetMe Cluster Door — Google Sites embed snippet V2.
+     Paste this whole file into Google Sites: Insert > Embed > Embed code.
+     It is a fragment in the form Google's documentation names: CSS inside
+     style tags, JavaScript inside script tags, no external files.
+     The gate stands first; the door opens only behind the Accept.
+     If anything in the snippet fails to load or run, the error screen
+     below shows instead — the gate never shows a broken half-state. -->
+<style>
+/* ===== toResetMe site family (V6 set): same colors and treatment ===== */
+#trmDoorRoot{
+  --bg:#ffffff;
+  --panel:#ffffff;
+  --panel-soft:#eef3f5;
+  --line:#e2eaed;
+  --line-strong:#d5dfe4;
+  --text:#102331;
+  --muted:#586a76;
+  --accent:#76ff03;
+  --accent-strong:#00707e;
+  --shadow:0 6px 18px rgba(16,35,49,.06);
+  --radius:22px;
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+#trmDoorRoot *{box-sizing:border-box}
+#trmDoorRoot :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:10px}
+#trmDoorRoot [hidden]{display:none !important}
+#trmDoorRoot .container{width:100%;max-width:1100px;margin:0 auto;padding:28px 20px 56px}
+
+/* ===== Buttons (V6 family) ===== */
+#trmDoorRoot .button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:14px;text-decoration:none;font-weight:700;transition:transform .15s ease,background .15s ease;border:1px solid transparent;cursor:pointer;font-family:inherit;font-size:16px}
+#trmDoorRoot .button-primary{background:var(--accent);color:var(--text);border-color:var(--accent)}
+#trmDoorRoot .button-primary:hover{background:var(--accent-strong);color:#fff}
+#trmDoorRoot .button-exit{background:var(--panel);color:var(--text);border-color:var(--line-strong)}
+#trmDoorRoot .button-exit:hover{background:var(--panel-soft)}
+
+/* ===== The gate (first screen: Warning! and the required minimum) ===== */
+#trmDoorRoot .gate-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 20px;background:linear-gradient(180deg,#ffffff 0%, #eef3f5 100%)}
+#trmDoorRoot .gate-panel{width:100%;max-width:640px;background:var(--panel);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:44px 38px;text-align:center}
+#trmDoorRoot .gate-brand{font-weight:800;font-size:20px;letter-spacing:.2px;color:var(--accent-strong);margin:0 0 10px}
+#trmDoorRoot .gate-warning{font-size:clamp(46px,9vw,76px);line-height:1.02;letter-spacing:-0.02em;margin:0 0 22px;font-weight:800;color:var(--accent);background:#102331;border-radius:16px;padding:16px 10px 20px;box-shadow:0 8px 24px rgba(118,255,3,.45),0 4px 12px rgba(118,255,3,.3)}
+#trmDoorRoot .gate-legal{font-size:16px;color:var(--text);margin:0 auto 14px;max-width:520px;text-align:left}
+#trmDoorRoot .gate-legal p{margin:0 0 12px}
+#trmDoorRoot .gate-accept{margin-top:14px;min-width:220px;min-height:56px;font-size:19px;box-shadow:0 8px 24px rgba(118,255,3,.45),0 4px 12px rgba(118,255,3,.3)}
+#trmDoorRoot .gate-error{color:#b3261e;font-weight:600;font-size:16px;margin:16px auto 0;max-width:520px}
+#trmDoorRoot .model-retry{margin-top:14px}
+
+/* ===== The boot and error screens (the snippet's own error surface) ===== */
+#trmDoorRoot .boot-line{font-size:18px;font-weight:600;color:var(--muted);margin:0}
+#trmDoorRoot .boot-note{font-size:14px;color:var(--muted);margin:10px auto 0;max-width:520px}
+#trmDoorRoot .error-title{font-size:clamp(30px,6vw,44px);line-height:1.1;letter-spacing:-0.02em;margin:0 0 18px;font-weight:800}
+#trmDoorRoot .error-legal{font-size:16px;color:var(--text);margin:0 auto 14px;max-width:520px;text-align:left}
+#trmDoorRoot .error-legal p{margin:0 0 12px}
+
+/* ===== Default load bar (estate standard: the LLM Battery page's bar,
+   colors and behavior taken from that page's code) ===== */
+#trmDoorRoot .bar{height:12px;border-radius:6px;overflow:hidden;background:#eef3f5;border:1px solid #d5dfe4}
+#trmDoorRoot .bar.big{height:18px;border-radius:9px}
+#trmDoorRoot .fill{height:100%;width:0%;background:linear-gradient(90deg,#76ff03,#00707e);background-size:200% 100%;animation:trmSlide 1.6s linear infinite;transition:width .25s ease}
+#trmDoorRoot .fill.load{background:linear-gradient(90deg,#00707e,#76ff03);background-size:200% 100%}
+#trmDoorRoot .fill.failed{background:#b3261e;animation:none}
+@keyframes trmSlide{from{background-position:0% 0}to{background-position:-200% 0}}
+#trmDoorRoot .bar-label{display:flex;justify-content:space-between;font:600 10px/1.4 Inter,system-ui,sans-serif;letter-spacing:1.5px;color:#586a76;text-transform:uppercase;margin-bottom:6px}
+#trmDoorRoot .bar-block{margin-top:8px}
+#trmDoorRoot .bar-block.grow{flex:1 1 auto;margin-top:0}
+
+/* ===== Reduced motion (the Home page's own form, scoped to the door) ===== */
+@media (prefers-reduced-motion: reduce){
+  #trmDoorRoot *,#trmDoorRoot *::before,#trmDoorRoot *::after{transition-duration:.001ms !important}
+}
+
+/* ===== toResetMe theme: green glow + wobble (carried verbatim from the
+   site's fixed theme family — hero, price cards, and panels; the
+   keyframes carry the snippet's trm prefix, as its slide keyframes do) ===== */
+#trmDoorRoot .dd-theme-card{animation:trmWater 9s ease-in-out infinite !important;box-shadow:0 8px 24px rgba(118,255,3,.45),0 4px 12px rgba(118,255,3,.3) !important}
+#trmDoorRoot .dd-theme-card:nth-of-type(even){animation-delay:-4.5s !important}
+@keyframes trmWater{
+  0%,100%{border-radius:4px 48px 4px 48px}
+  15%{border-radius:48px 4px 48px 4px}
+  30%{border-radius:4px 4px 48px 48px}
+  45%{border-radius:48px 48px 4px 4px}
+  60%{border-radius:4px 48px 48px 4px}
+  75%{border-radius:48px 4px 4px 48px}
+}
+@keyframes trmWind{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#trmDoorRoot .section-title{animation:trmWind 5s ease-in-out infinite !important}
+
+/* The load bar wobbles while it is active — the unified load bar
+   standard's own application of the same wobble keyframes. */
+#trmDoorRoot .bar-block.active .bar{animation:trmWater 9s ease-in-out infinite}
+
+/* ===== The door's working face (behind the Accept) ===== */
+#trmDoorRoot .door-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+#trmDoorRoot .door-brand{font-weight:800;font-size:22px;letter-spacing:.2px;color:var(--accent-strong)}
+#trmDoorRoot .door-sub{color:var(--muted);font-size:15px}
+#trmDoorRoot .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;margin-bottom:22px}
+#trmDoorRoot .panel h2{margin:0 0 10px;font-size:22px;letter-spacing:-0.01em}
+#trmDoorRoot .panel p{margin:0 0 12px;color:var(--muted);font-size:16px}
+#trmDoorRoot .pup-number{font-size:clamp(38px,6vw,56px);font-weight:800;line-height:1.05;letter-spacing:-0.02em;margin:2px 0 6px;color:var(--accent);text-shadow:0 8px 24px rgba(118,255,3,.45),0 4px 12px rgba(118,255,3,.3)}
+#trmDoorRoot .token-count{font-size:20px;font-weight:700;color:var(--accent-strong)}
+#trmDoorRoot .stat-grid{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#trmDoorRoot .chip{min-width:120px;text-align:left;padding:8px 12px 9px;border:1px solid var(--line);border-radius:12px;background:var(--panel-soft)}
+#trmDoorRoot .chip .k{display:block;font:600 10px/1.4 Inter,system-ui,sans-serif;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
+#trmDoorRoot .chip .v{display:block;font-weight:700;font-size:15px;margin-top:2px}
+#trmDoorRoot .door-foot{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:6px}
+#trmDoorRoot .status-line{font-size:16px;font-weight:600}
+</style>
+
+<div id="trmDoorRoot">
+
+<!-- ================= THE BOOT SCREEN =================
+     Shown only while the door's script starts. If the script never
+     runs or fails at the start, the watchdog below replaces this
+     screen with the error screen — a plain message, never a broken
+     half-state. -->
+<section id="bootView" class="gate-wrap">
+  <div class="gate-panel dd-theme-card">
+    <p class="gate-brand">toResetMe</p>
+    <p class="boot-line">One moment — the cluster door is opening.</p>
+    <p class="boot-note">If this screen stays, something stopped the door from opening. Check that JavaScript is turned on, or try another browser.</p>
+  </div>
+</section>
+
+<!-- ================= THE ERROR SCREEN =================
+     The snippet's own plain-language error surface. Shown when the
+     door cannot load or start. Try again reloads only this embed. -->
+<section id="errorView" class="gate-wrap" hidden>
+  <div class="gate-panel dd-theme-card">
+    <p class="gate-brand">toResetMe</p>
+    <h1 class="error-title">Something went wrong</h1>
+    <div class="error-legal">
+      <p>The cluster door could not open on this device.</p>
+      <p>Nothing was joined, and nothing was changed. You can try again, or come back later.</p>
+    </div>
+    <button id="retryBtn" class="button button-primary gate-accept" type="button">Try again</button>
+  </div>
+</section>
+
+<!-- ================= THE GATE =================
+     First screen once the door stands. A big Warning!, Solomon's
+     exact gate wording (two paragraphs and a continue line), and
+     the Accept! button. Nothing about the cluster, tokens, Pups, or
+     joining stands on this screen: every other detail of the door
+     lives behind the Accept. -->
+<section id="gateView" class="gate-wrap" hidden>
+  <div class="gate-panel dd-theme-card">
+    <p class="gate-brand">toResetMe</p>
+    <h1 class="gate-warning">Warning!</h1>
+    <div class="gate-legal">
+      <p>This is <strong>Extremely Experimental</strong>, not a finished product, provided <strong>as-is</strong> with no warranties of any kind; <strong>toResetMe™</strong> is not insured, services are used <strong>at your own risk</strong>: Glen Modlin accepts no liability for any loss; you join with your own device, by your own choice.</p>
+      <p>You may leave at Any-Time by Clicking <strong>'Exit Cluster'</strong>; and <strong>nothing beyond this screen</strong> can be seen or used until you <strong>accept</strong>.</p>
+      <p><strong>To Continue: Click 'Accept!'</strong></p>
+    </div>
+    <button id="acceptBtn" class="button button-primary gate-accept" type="button">Accept!</button>
+    <p id="gateError" class="gate-error" role="alert" hidden></p>
+  </div>
+</section>
+
+<!-- ================= THE DOOR (behind the Accept) =================
+     Revealed only by the Accept, or by a saved state resuming on
+     reopen. Carries the join, the resume, and the exit. The Pup work
+     loop itself is a later build; its connection point is the stub
+     named in the script below. -->
+<main id="doorView" class="container" hidden>
+  <div class="door-head">
+    <span class="door-brand">toResetMe</span>
+    <span class="door-sub">Experimental Cluster Access</span>
+  </div>
+
+  <section class="panel dd-theme-card" aria-label="Your Pup">
+    <h2 class="section-title">Your device is a Pup in the cluster</h2>
+    <p>This device runs model work for the toResetMe cluster and earns tokens for the work it does.</p>
+    <div class="pup-number" id="pupNumber">Pup—</div>
+    <div class="token-count" id="tokenCount">0 copper</div>
+    <div class="stat-grid">
+      <div class="chip"><span class="k">Device</span><span class="v" id="statDevice">Unavailable</span></div>
+      <div class="chip"><span class="k">Sensors</span><span class="v" id="statSensors">Unavailable</span></div>
+      <div class="chip"><span class="k">Wake hold</span><span class="v" id="statWake">Unavailable</span></div>
+      <div class="chip"><span class="k">Work connection</span><span class="v" id="statWork">Unavailable</span></div>
+      <div class="chip"><span class="k">Work road</span><span class="v" id="statRoad">Public</span></div>
+    </div>
+  </section>
+
+  <section class="panel dd-theme-card" aria-label="Cluster work">
+    <h2 class="section-title">Cluster work</h2>
+    <p class="status-line" id="workStatus">Standing by for work.</p>
+    <div class="bar-block grow" id="loadBlock">
+      <div class="bar-label"><span id="loadName">Model</span><span id="loadPct">Not loaded</span></div>
+      <div class="bar"><div id="loadFill" class="fill load"></div></div>
+    </div>
+    <button id="modelRetryBtn" class="button button-primary model-retry" type="button" hidden>Try again</button>
+  </section>
+
+  <div class="door-foot">
+    <button id="exitBtn" class="button button-exit" type="button">Exit Cluster</button>
+  </div>
+</main>
+
+</div>
+
+<script>
+/* The watchdog. This small script stands on its own: if the door's
+   main script below fails to load, fails to run, or never finishes
+   starting, this timer shows the error screen instead of leaving a
+   broken half-state standing. It also wires the error screen's Try
+   again button, so the button works even when the main script did
+   not. */
+window.__trmDoorBooted = false;
+window.__trmDoorTimer = setTimeout(function () {
+  if (window.__trmDoorBooted) return;
+  var b = document.getElementById("bootView");
+  var e = document.getElementById("errorView");
+  var g = document.getElementById("gateView");
+  var d = document.getElementById("doorView");
+  if (b) b.hidden = true;
+  if (g) g.hidden = true;
+  if (d) d.hidden = true;
+  if (e) e.hidden = false;
+}, 7000);
+(function () {
+  var r = document.getElementById("retryBtn");
+  if (r) r.addEventListener("click", function () { location.reload(); });
+})();
+</script>
+
+<script>
+// Source: Sarah, original work, 2026-12-20 - the Cluster Door
+// V2 main script; the sections copied from proven estate code
+// carry their own Source marks at their heads.
+"use strict";
+/* toResetMe Cluster Door V2 — main script (shared by the standalone
+   page and the Google Sites embed snippet; the builder splices this
+   file into both shells).
+   Gate first: nothing of the door is shown or used before the Accept.
+   What V2 cures, against the V1 door (Solomon's live iPad test,
+   2026-12-20):
+   1. The Pup number is NEVER derived from the device hash again.
+      Pup labels follow Solomon's sequence by assignment index
+      (0-9 Pup0..Pup9, 10-109 Pup00..Pup99, 110-1109 Pup000..Pup999,
+      widening onward). Assignment belongs to the cluster registry,
+      keyed to the device's one-way identifier result; the registry
+      is the authority when reachable, and a local identity ledger
+      keyed the same way is the fallback when it is not.
+   2. The token balance hangs on the identity record, never on the
+      session. Exit Cluster clears only the session (the resume
+      state); the identity record and its balance stand, and a
+      returning device — after Exit, after the browser closes, after
+      moving networks — gets its assignment and balance back.
+   3. The door loads a real model itself, on the estate's proven
+      WebLLM road. There is no standby claim: the model loads, the
+      default load bar names it and follows its progress, a failure
+      states itself plainly with a working Try again, and a loaded
+      model with no work standing reads "Cycle Pending".
+   4. Local road switch: in parallel with the registry connection
+      and the model load — never in series before them — the door
+      tests whether Puppy's hub answers on its recorded local
+      address and proves itself with a challenge keyed to this
+      device's identifier result and its registry record. A proven
+      answer puts work traffic on the local road; anything else
+      leaves the public road standing, and a local road that drops
+      mid-session falls back to the public road with the session,
+      the assignment, and the balance untouched.
+   Sources are named at each copied section. Everything not named
+   as new is carried from the V1 door with its shape kept.
+   Source: Sarah, original work, 2026-12-20 (the V1 door: Sarah,
+   original work, 2026-12-19). */
+
+/* ---- deployment constants (Solomon's hand; see the paste steps) ----
+   REGISTRY_URL: the deployed cluster registry's web address
+   (Cluster_Registry_V1.GS). Standing empty, the door works from its
+   local identity ledger and the work connection reads Unavailable.
+   LOCAL_HUB_URL: Puppy's recorded local address, including the
+   Cluster Pull Server's port (8792 in its standing config) — for
+   example "https://192.168.1.20:8792". Standing empty, no local
+   test runs and the work road reads Public. */
+var REGISTRY_URL = "";
+var LOCAL_HUB_URL = "http://192.168.0.124:8792";
+
+var SESSION_KEY = "toresetme_cluster_session_v2";
+var IDENTITY_KEY = "toresetme_cluster_identity_v2";
+var LEGACY_KEY = "toresetme_cluster_pup_v1";
+var REGISTRY_TIMEOUT_MS = 4000;
+var LOCAL_PROBE_TIMEOUT_MS = 1500;
+var LOCAL_REPROBE_MS = 60000;
+var SENSOR_TIMEOUT_MS = 10000;
+var MODEL_SILENCE_MS = 90000;
+
+var wakeLock = null;
+var booted = false;
+var accepting = false;
+var sessionActive = false;
+var currentDeviceId = "";
+var currentRecord = null;
+var currentSensors = "Unavailable";
+var currentWake = "Unavailable";
+var roadState = { road: "public", timer: null };
+
+function $(id) { return document.getElementById(id); }
+
+/* ---- the error surface (embed shell): any failure before the door
+   stands shows the error screen, never a broken half-state. On the
+   standalone shell, which carries no error screen, the gate's own
+   error line answers instead. Carried from V1. ---- */
+function showError() {
+  try {
+    if ($("errorView")) {
+      if ($("bootView")) $("bootView").hidden = true;
+      if ($("gateView")) $("gateView").hidden = true;
+      if ($("doorView")) $("doorView").hidden = true;
+      $("errorView").hidden = false;
+    } else if ($("gateError")) {
+      $("gateError").textContent =
+        "Something went wrong while opening the door. Please press Accept! again.";
+      $("gateError").hidden = false;
+      showGate();
+    }
+  } catch (e) { /* the watchdog shows the error screen regardless */ }
+}
+window.addEventListener("error", function () {
+  if (!window.__trmDoorBooted && $("errorView")) showError();
+});
+
+/* ---- storage helpers: storage may be blocked, full, or cleared
+   mid-session; every access is guarded and a failure reads as
+   "nothing stored", never as a crash ---- */
+function storeGet(key) {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+function storeSet(key, value) {
+  try { localStorage.setItem(key, value); return true; }
+  catch (e) { return false; }
+}
+function storeRemove(key) {
+  try { localStorage.removeItem(key); } catch (e) { /* nothing to clear */ }
+}
+
+// Source: the V1 door's one-way hash road (Sarah, original
+// work, 2026-12-19), carried with its shape kept.
+/* ---- one-way hashes. Source: the V1 door's road, carried — the
+   SHA-256 digest where Web Crypto stands, and its FNV fallback
+   (fnvHex, V1) where it does not. ---- */
+function fnvHex(text) {
+  var h = 0x811c9dc5;
+  for (var i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = (h * 0x01000193) >>> 0;
+  }
+  return ("0000000" + h.toString(16)).slice(-8);
+}
+async function sha256Hex(text) {
+  if (window.crypto && crypto.subtle && window.TextEncoder) {
+    try {
+      var buf = await crypto.subtle.digest("SHA-256",
+        new TextEncoder().encode(text));
+      var bytes = new Uint8Array(buf);
+      var hex = "";
+      for (var i = 0; i < bytes.length; i++) {
+        hex += ("0" + bytes[i].toString(16)).slice(-2);
+      }
+      return hex;
+    } catch (e) { /* fall through to the fallback hash */ }
+  }
+  return fnvHex(text) + fnvHex(text.split("").reverse().join(""));
+}
+function randomHex(byteCount) {
+  var bytes = new Uint8Array(byteCount);
+  if (window.crypto && crypto.getRandomValues) {
+    crypto.getRandomValues(bytes);
+  } else {
+    /* Weaker road, named as such: a browser without Web Crypto
+       randomness still gets an enrollment value, drawn from the
+       clock and Math.random; the registry record stays the
+       authority for that device. */
+    for (var i = 0; i < byteCount; i++) {
+      bytes[i] = Math.floor(Math.random() * 256) ^
+        (Date.now() >> (i % 4)) & 255;
+    }
+  }
+  var hex = "";
+  for (var j = 0; j < bytes.length; j++) {
+    hex += ("0" + bytes[j].toString(16)).slice(-2);
+  }
+  return hex;
+}
+
+/* ---- Pup labels: Solomon's sequence by assignment index
+   (2026-12-20). Index 0-9 -> Pup0..Pup9; 10-109 -> Pup00..Pup99;
+   110-1109 -> Pup000..Pup999; the width widens each time the count
+   runs out. Pure formatting — a label is never an assignment. ---- */
+function pupLabel(index) {
+  var n = Math.floor(Number(index) || 0);
+  if (!(n > 0)) n = 0;
+  var width = 1, base = 0, span = 10;
+  while (n >= base + span) { base += span; width += 1; span *= 10; }
+  var s = String(n - base);
+  while (s.length < width) s = "0" + s;
+  return "Pup" + s;
+}
+
+// Source: the V1 door's token formatter (Sarah, original work,
+// 2026-12-19), carried verbatim.
+/* ---- token count, in copper, silver, and gold. Carried verbatim
+   from the V1 door: 1 copper = 1 token, 1 silver = 1,000,000
+   tokens, 1 gold = 1,000,000,000 tokens. ---- */
+function formatTokens(totalCopper) {
+  var t = Math.max(0, Math.floor(totalCopper || 0));
+  if (!isFinite(t)) t = 0;
+  var gold = Math.floor(t / 1000000000);
+  var silver = Math.floor((t % 1000000000) / 1000000);
+  var copper = t % 1000000;
+  var parts = [];
+  if (gold) parts.push(gold + " gold");
+  if (silver) parts.push(silver + " silver");
+  if (copper || !parts.length) parts.push(copper + " copper");
+  return parts.join(", ");
+}
+
+/* ---- the identity store: the local identity ledger. One store,
+   keyed by the device identifier result, holding each device's
+   assignment index and token balance, plus the per-device
+   enrollment value the identifier is built from. It is NOT the
+   session: Exit Cluster never touches it. Validation is per-field
+   — a corrupt or partial store is salvaged field by field, and a
+   store that cannot be read at all is rebuilt empty (the registry
+   restores the record when it is reachable; that limit is named
+   in the build record). ---- */
+function newIdentityStore() {
+  return { v: 2, enrollment: "", records: {}, nextLocalIndex: 0,
+    legacyAdopted: false };
+}
+function loadIdentityStore() {
+  var store = newIdentityStore();
+  var raw = storeGet(IDENTITY_KEY);
+  if (!raw) return store;
+  var parsed = null;
+  try { parsed = JSON.parse(raw); } catch (e) { return store; }
+  if (!parsed || typeof parsed !== "object") return store;
+  if (typeof parsed.enrollment === "string") {
+    store.enrollment = parsed.enrollment;
+  }
+  if (typeof parsed.nextLocalIndex === "number" &&
+      isFinite(parsed.nextLocalIndex) && parsed.nextLocalIndex >= 0) {
+    store.nextLocalIndex = Math.floor(parsed.nextLocalIndex);
+  }
+  if (parsed.legacyAdopted === true) store.legacyAdopted = true;
+  if (parsed.records && typeof parsed.records === "object") {
+    for (var key in parsed.records) {
+      var r = parsed.records[key];
+      if (r && typeof r.index === "number" && isFinite(r.index) &&
+          r.index >= 0 && typeof r.tokens === "number" &&
+          isFinite(r.tokens)) {
+        store.records[key] = {
+          index: Math.floor(r.index),
+          tokens: Math.max(0, Math.floor(r.tokens)),
+          updatedAt: typeof r.updatedAt === "string" ?
+            r.updatedAt : ""
+        };
+      }
+    }
+  }
+  return store;
+}
+function saveIdentityStore(store) {
+  return storeSet(IDENTITY_KEY, JSON.stringify(store));
+}
+function getLocalRecord(store, deviceId) {
+  var r = store.records[deviceId];
+  if (!r) return null;
+  return { index: r.index, label: pupLabel(r.index),
+    tokens: r.tokens };
+}
+function putLocalRecord(store, deviceId, index, tokens) {
+  store.records[deviceId] = {
+    index: Math.floor(index),
+    tokens: Math.max(0, Math.floor(Number(tokens) || 0)),
+    updatedAt: new Date().toISOString()
+  };
+  saveIdentityStore(store);
+  return getLocalRecord(store, deviceId);
+}
+
+/* ---- the device identifier result. The V1 attribute hash drifted:
+   the user agent changes with every browser update, screen figures
+   change with rotation and zoom, deviceMemory is absent on whole
+   browser families, and the time zone changes when the device
+   travels. V2 drops those four and keeps the steady parts
+   (platform, processor count, touch points, color depth), then
+   combines them with a persistent per-device enrollment value
+   generated once and kept in the identity store, so the same
+   browser on the same device keeps one identifier result across
+   visits. Raw attributes are never stored and never sent; only
+   the one-way result leaves the device, and only to the registry
+   and the hub challenge. ---- */
+function steadyAttributes() {
+  return [
+    navigator.platform || "",
+    String(navigator.hardwareConcurrency || ""),
+    String(navigator.maxTouchPoints || ""),
+    String(navigator.colorDepth || "")
+  ].join("|");
+}
+async function computeDeviceId(store) {
+  if (!store.enrollment) {
+    store.enrollment = randomHex(32);
+    saveIdentityStore(store);
+  }
+  return sha256Hex("toResetMeClusterV2|" + store.enrollment + "|" +
+    steadyAttributes());
+}
+
+/* ---- the V1 balance adoption: a device that stood in the V1 door
+   keeps its V1 token balance. The V1 session's recorded balance is
+   adopted once into the V2 identity record for this browser, so
+   the cure itself never zeroes a standing count. ---- */
+function legacyTokenBalance() {
+  var raw = storeGet(LEGACY_KEY);
+  if (!raw) return 0;
+  try {
+    var st = JSON.parse(raw);
+    if (st && typeof st.tokens === "number" && isFinite(st.tokens)) {
+      return Math.max(0, Math.floor(st.tokens));
+    }
+  } catch (e) { /* no readable V1 state, nothing to adopt */ }
+  return 0;
+}
+
+/* ---- the session: only the resume state. Exit Cluster clears
+   exactly this and nothing else. The snapshot of the assignment
+   and balance it carries exists so a partial identity store can
+   be rebuilt from it; the identity store remains the record. ---- */
+function saveSession() {
+  if (!currentRecord) return;
+  storeSet(SESSION_KEY, JSON.stringify({
+    v: 2,
+    deviceId: currentDeviceId,
+    index: currentRecord.index,
+    tokens: currentRecord.tokens,
+    sensors: currentSensors,
+    wake: currentWake
+  }));
+}
+function loadSession() {
+  var raw = storeGet(SESSION_KEY);
+  if (!raw) return null;
+  var st = null;
+  try { st = JSON.parse(raw); } catch (e) { return null; }
+  if (!st || typeof st.deviceId !== "string" || !st.deviceId) {
+    return null;
+  }
+  return st;
+}
+function clearSession() { storeRemove(SESSION_KEY); }
+
+/* ---- the default load bar. Carried verbatim from the V1 door
+   (the estate standard: the LLM Battery page's bar — width and
+   percent driven by a progress report of 0..1, the fill marked
+   failed on a failed load). V2 adds the model name on the bar's
+   own label line, per the load bar standard. ---- */
+function setLoadProgress(report) {
+  var p = (report && typeof report.progress === "number") ?
+    report.progress : 0;
+  $("loadBlock").classList.add("active");
+  $("loadFill").style.width = (100 * p).toFixed(1) + "%";
+  $("loadPct").textContent = Math.round(100 * p) + "%";
+}
+function setLoadFailed() {
+  $("loadBlock").classList.remove("active");
+  $("loadFill").classList.add("failed");
+}
+function setLoadIdle() {
+  $("loadBlock").classList.remove("active");
+  $("loadFill").classList.remove("failed");
+  $("loadFill").style.width = "0%";
+}
+
+/* ---- fetch with a hard timeout, shared by the registry and the
+   local probe: a road that does not answer in its window is
+   treated as unreachable, never waited on. ---- */
+async function fetchWithTimeout(url, options, timeoutMs) {
+  var controller = (typeof AbortController === "function") ?
+    new AbortController() : null;
+  var timer = null;
+  if (controller) {
+    options = options || {};
+    options.signal = controller.signal;
+    timer = setTimeout(function () { controller.abort(); },
+      timeoutMs);
+  }
+  try {
+    return await fetch(url, options);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+/* ---- the registry: the assignment authority. One action the page
+   needs to join (register_or_restore) and one to re-read a balance
+   (balance_read), per Cluster_Registry_V1.GS. The page displays
+   what the registry answers; it never sends a balance of its own
+   invention. A registry answer replaces the local record whole —
+   index and balance together — because the registry is the
+   authority when reachable. ---- */
+async function registryCall(action, deviceId) {
+  if (!REGISTRY_URL) return null;
+  var res = await fetchWithTimeout(REGISTRY_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ action: action, device_id: deviceId })
+  }, REGISTRY_TIMEOUT_MS);
+  if (!res || !res.ok) return null;
+  var data = await res.json();
+  if (!data || data.ok !== true) return null;
+  return data;
+}
+async function refreshFromRegistry(deviceId) {
+  var data = null;
+  try {
+    data = await registryCall("register_or_restore", deviceId);
+  } catch (e) { data = null; }
+  if (!sessionActive || deviceId !== currentDeviceId) return false;
+  if (data && typeof data.assignment_index === "number" &&
+      isFinite(data.assignment_index) &&
+      typeof data.tokens === "number" && isFinite(data.tokens)) {
+    var store = loadIdentityStore();
+    currentRecord = putLocalRecord(store, deviceId,
+      data.assignment_index, data.tokens);
+    $("statWork").textContent = "Connected";
+    renderIdentity();
+    saveSession();
+    return true;
+  }
+  $("statWork").textContent = "Unavailable";
+  return false;
+}
+
+/* ---- the local road switch. The probe runs in parallel with the
+   registry connection and the model load — it is started, never
+   awaited, by the door's opening. Local standing is never claimed
+   from an address: Puppy proves itself by answering a challenge
+   whose expected answer is the one-way digest of this device's
+   identifier result, a fresh nonce, and the device's own registry
+   record (its assignment index and balance) — a hub that does not
+   hold the device's record cannot produce it, and an unanswered
+   or wrongly answered challenge leaves the public road standing.
+   The comparison is the postbox code's constant-time shape,
+   carried to the page.
+   Source: Duke_Postbox_Code_V2.GS, secretMatches_ (Kevin for
+   Solomon, 2026-12-17).
+   The work roads the local connection then carries are the
+   Cluster Pull Server's own contract roads (/register, /greet,
+   /claim, /pulse, /commit — Cluster_Pull_Server_V14.PY), spoken
+   by the work channel when it stands; this build's door proves
+   the road and shows it on the chips. ---- */
+// Source: Duke_Postbox_Code_V2.GS, secretMatches_ (Kevin for
+// Solomon, 2026-12-17) - the constant-time compare, carried
+// to the page.
+function constantTimeEqual(a, b) {
+  var difference = a.length ^ b.length;
+  var longest = Math.max(a.length, b.length);
+  for (var i = 0; i < longest; i++) {
+    var ca = i < a.length ? a.charCodeAt(i) : 0;
+    var cb = i < b.length ? b.charCodeAt(i) : 0;
+    difference |= ca ^ cb;
+  }
+  return difference === 0;
+}
+function setRoad(road) {
+  roadState.road = road;
+  $("statRoad").textContent =
+    road === "local" ? "Local (Puppy)" : "Public";
+}
+async function probeLocalRoad() {
+  if (!LOCAL_HUB_URL || !currentRecord || !currentDeviceId) {
+    setRoad("public");
+    return;
+  }
+  var nonce = randomHex(16);
+  var answered = false;
+  try {
+    var res = await fetchWithTimeout(
+      LOCAL_HUB_URL + "/cluster_challenge", {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          device_id: currentDeviceId, nonce: nonce })
+      }, LOCAL_PROBE_TIMEOUT_MS);
+    if (res && res.ok) {
+      var data = await res.json();
+      var expected = await sha256Hex(currentDeviceId + "|" + nonce +
+        "|" + currentRecord.index + "|" + currentRecord.tokens);
+      if (data && typeof data.proof === "string" &&
+          constantTimeEqual(data.proof, expected)) {
+        answered = true;
+      }
+    }
+  } catch (e) { answered = false; }
+  if (!sessionActive) return;
+  /* A failed re-probe while local is the mid-session drop: the
+     public road takes over here, and nothing else — not the
+     session, not the assignment, not the balance — is touched. */
+  setRoad(answered ? "local" : "public");
+}
+function startLocalProbe() {
+  probeLocalRoad();
+  if (roadState.timer) clearInterval(roadState.timer);
+  roadState.timer = setInterval(function () {
+    if (sessionActive) probeLocalRoad();
+  }, LOCAL_REPROBE_MS);
+}
+function stopLocalProbe() {
+  if (roadState.timer) clearInterval(roadState.timer);
+  roadState.timer = null;
+}
+
+/* ---- sensors, requested at Accept. Carried from V1, with one
+   cure: a permission request the platform never answers no longer
+   hangs the Accept — it times out and reads Unavailable, which is
+   the honest state. ---- */
+function withTimeout(promise, ms) {
+  return Promise.race([
+    promise,
+    new Promise(function (resolve) {
+      setTimeout(function () { resolve("__timeout"); }, ms);
+    })
+  ]);
+}
+async function requestSensorsAtAccept() {
+  var asked = false, granted = false, denied = false,
+    timedOut = false;
+  try {
+    if (typeof DeviceMotionEvent !== "undefined" &&
+        typeof DeviceMotionEvent.requestPermission === "function") {
+      asked = true;
+      var r1 = await withTimeout(
+        DeviceMotionEvent.requestPermission(), SENSOR_TIMEOUT_MS);
+      if (r1 === "__timeout") timedOut = true;
+      else if (r1 === "granted") granted = true;
+      else denied = true;
+    }
+    if (typeof DeviceOrientationEvent !== "undefined" &&
+        typeof DeviceOrientationEvent.requestPermission ===
+          "function") {
+      asked = true;
+      var r2 = await withTimeout(
+        DeviceOrientationEvent.requestPermission(),
+        SENSOR_TIMEOUT_MS);
+      if (r2 === "__timeout") timedOut = true;
+      else if (r2 === "granted") granted = true;
+      else if (!granted) denied = true;
+    }
+  } catch (e) { denied = true; }
+  if (granted) return "Granted";
+  if (denied) return "Denied";
+  if (timedOut) return "Unavailable";
+  if (!asked && (typeof DeviceMotionEvent !== "undefined" ||
+      typeof DeviceOrientationEvent !== "undefined")) return "On";
+  return "Unavailable";
+}
+
+/* ---- wake hold, taken at Accept. Carried from V1; the release
+   listener now also marks the chip, so a hold the system took
+   back never still reads Held. ---- */
+async function takeWakeHold() {
+  if (!("wakeLock" in navigator)) return "Unavailable";
+  try {
+    wakeLock = await navigator.wakeLock.request("screen");
+    wakeLock.addEventListener("release", function () {
+      wakeLock = null;
+      if (sessionActive) {
+        currentWake = "Unavailable";
+        $("statWake").textContent = "Unavailable";
+      }
+    });
+    return "Held";
+  } catch (e) { return "Unavailable"; }
+}
+function releaseWakeHold() {
+  if (wakeLock) {
+    try { wakeLock.release(); } catch (e) { /* already released */ }
+    wakeLock = null;
+  }
+}
+document.addEventListener("visibilitychange", async function () {
+  if (document.visibilityState === "visible" && sessionActive &&
+      !$("doorView").hidden && !wakeLock) {
+    currentWake = await takeWakeHold();
+    $("statWake").textContent = currentWake;
+    saveSession();
+  }
+});
+
+/* ---- the model. The loader is the website chat runtime's proven
+   WebLLM loader, copied with its shape kept and its model made a
+   parameter.
+   Source: Chat_Runtime_WebLLM_Loader_V1.JS (Sarah, 2026-12-19):
+   the module mirrors, the Blob-URL module worker, the
+   high-performance adapter preference inside the worker (the
+   WebLLM High Performance Adapter's own merge), the 90-second
+   silence watchdog, and the named main-thread fallback. Model
+   records are WebLLM 0.2.86's own prebuilt records: the 3B
+   (Qwen2.5-3B-Instruct, video memory 2504.76 MB in f16 form,
+   2893.64 in f32) is the chat runtime's chosen model; the 1.5B
+   (video memory 1629.75 MB f16, 1888.97 f32) is the smaller
+   named fallback. The tier is chosen from the device's own
+   reported capability: reported memory or processor count for
+   the 3B, the 1.5B otherwise, the f32 form where the adapter
+   reports no shader-f16, and the 1.5B where the granted adapter
+   is a fallback adapter. Remote devices fetch the model files
+   from their native public sources (the mirrors and Hugging
+   Face, where WebLLM's records point) — Puppy's serving law. ---- */
+var WEBLLM_MODULE_URLS = [
+  "https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.86/+esm",
+  "https://unpkg.com/@mlc-ai/web-llm@0.2.86/+esm",
+  "https://esm.run/@mlc-ai/web-llm@0.2.86"
+];
+var MODEL_TIERS = [
+  { id16: "Qwen2.5-3B-Instruct-q4f16_1-MLC",
+    id32: "Qwen2.5-3B-Instruct-q4f32_1-MLC" },
+  { id16: "Qwen2.5-1.5B-Instruct-q4f16_1-MLC",
+    id32: "Qwen2.5-1.5B-Instruct-q4f32_1-MLC" }
+];
+var modelState = {
+  status: "idle", gen: 0, worker: null, engine: null,
+  modelId: "", promise: null
+};
+// Source: Chat_Runtime_WebLLM_Loader_V1.JS (Sarah, original
+// work, 2026-12-19) - the Blob module worker source, copied
+// with its shape kept.
+function workerSource(moduleUrl) {
+  return [
+    "import { WebWorkerMLCEngineHandler } from " +
+      JSON.stringify(moduleUrl) + ";",
+    "try {",
+    "  var gpu = self.navigator && self.navigator.gpu;",
+    "  if (gpu && typeof gpu.requestAdapter === " +
+      "\"function\") {",
+    "    var original = gpu.requestAdapter.bind(gpu);",
+    "    gpu.requestAdapter = function (options) {",
+    "      var merged = {};",
+    "      if (options) {",
+    "        for (var k in options) merged[k] = options[k];",
+    "      }",
+    "      if (!merged.powerPreference) {",
+    "        merged.powerPreference = \"high-performance\";",
+    "      }",
+    "      return original(merged);",
+    "    };",
+    "  }",
+    "} catch (err) {}",
+    "var handler = new WebWorkerMLCEngineHandler();",
+    "self.onmessage = function (msg) {",
+    "  handler.onmessage(msg);",
+    "};",
+    ""
+  ].join("\n");
+}
+function tryWorkerEngine(webllm, moduleUrl, modelId, onProgress,
+    gen) {
+  return new Promise(function (resolve, reject) {
+    var worker = null;
+    var settled = false;
+    var lastReportAt = Date.now();
+    var watchdog = setInterval(function () {
+      if (Date.now() - lastReportAt > MODEL_SILENCE_MS) {
+        fail(new Error("model worker silent for 90 s"));
+      }
+    }, 5000);
+    function fail(err) {
+      if (settled) return;
+      settled = true;
+      clearInterval(watchdog);
+      if (worker) {
+        try { worker.terminate(); } catch (e) {}
+        if (modelState.worker === worker) modelState.worker = null;
+      }
+      reject(err);
+    }
+    try {
+      var blob = new Blob([workerSource(moduleUrl)],
+        { type: "text/javascript" });
+      worker = new Worker(URL.createObjectURL(blob),
+        { type: "module" });
+    } catch (err) {
+      fail(err);
+      return;
+    }
+    if (gen === modelState.gen) modelState.worker = worker;
+    worker.addEventListener("error", function () {
+      fail(new Error("model worker error"));
+    });
+    webllm.CreateWebWorkerMLCEngine(worker, modelId, {
+      initProgressCallback: function (report) {
+        lastReportAt = Date.now();
+        if (gen === modelState.gen &&
+            typeof onProgress === "function") {
+          onProgress(report);
+        }
+      }
+    }).then(function (engine) {
+      if (settled) return;
+      settled = true;
+      clearInterval(watchdog);
+      resolve(engine);
+    }, fail);
+  });
+}
+// Source: Sarah, original work, 2026-12-20 - the retry address:
+// a module fetch that fails is cached as failed by the document
+// for the page's whole life, so a second attempt under the same
+// address can never succeed - proven against this door's own
+// blocked-host road, where the first build's Try again and its
+// smaller fallback both starved on the cached failure. Every
+// engine attempt after the first therefore addresses the same
+// mirrors with a retry parameter: the same module, a fresh fetch.
+var engineAttempt = 0;
+async function buildEngine(modelId, onProgress, gen) {
+  var salt = engineAttempt++;
+  var urlFor = function (base) {
+    return salt === 0 ? base : base +
+      (base.indexOf("?") >= 0 ? "&" : "?") + "trm_retry=" + salt;
+  };
+  var lastError = null;
+  var imported = null;
+  for (var i = 0; i < WEBLLM_MODULE_URLS.length; i++) {
+    var webllm = null;
+    try {
+      webllm = await import(urlFor(WEBLLM_MODULE_URLS[i]));
+    } catch (err) {
+      lastError = err;
+      continue;
+    }
+    if (!imported) imported = webllm;
+    if (typeof webllm.CreateWebWorkerMLCEngine === "function" &&
+        typeof Worker === "function") {
+      try {
+        return await tryWorkerEngine(webllm,
+          urlFor(WEBLLM_MODULE_URLS[i]), modelId, onProgress, gen);
+      } catch (err) {
+        lastError = err;
+      }
+    }
+  }
+  /* The fallback: no worker road stood up. The chat loader's
+     standing main-thread engine, from the first module that
+     imported — kept so a browser without module workers still
+     loads its model, and named here, never a silent substitution. */
+  var fallbackModule = imported;
+  if (!fallbackModule) {
+    throw lastError || new Error("WebLLM module unreachable");
+  }
+  return fallbackModule.CreateMLCEngine(modelId, {
+    initProgressCallback: function (report) {
+      if (gen === modelState.gen) onProgress(report);
+    }
+  });
+}
+async function chooseModel(forceTier) {
+  var tier;
+  if (typeof forceTier === "number") {
+    tier = forceTier;
+  } else {
+    var memory = Number(navigator.deviceMemory || 0);
+    var cores = Number(navigator.hardwareConcurrency || 0);
+    tier = (memory >= 4 || cores >= 8) ? 0 : 1;
+  }
+  var f16 = true;
+  if (navigator.gpu &&
+      typeof navigator.gpu.requestAdapter === "function") {
+    try {
+      var adapter = await navigator.gpu.requestAdapter({
+        powerPreference: "high-performance" });
+      if (adapter) {
+        if (adapter.features &&
+            typeof adapter.features.has === "function") {
+          f16 = adapter.features.has("shader-f16");
+        }
+        if (adapter.isFallbackAdapter) tier = Math.max(tier, 1);
+      }
+    } catch (e) { /* the load itself reports the failure */ }
+  }
+  var record = MODEL_TIERS[tier];
+  return { tier: tier, modelId: f16 ? record.id16 : record.id32 };
+}
+function setModelStatus(text) {
+  $("workStatus").textContent = text;
+}
+async function loadModel() {
+  if (modelState.status === "loading" ||
+      modelState.status === "loaded") {
+    return modelState.promise;
+  }
+  var gen = ++modelState.gen;
+  modelState.status = "loading";
+  $("modelRetryBtn").hidden = true;
+  setLoadIdle();
+  modelState.promise = (async function () {
+    var choice = await chooseModel();
+    if (gen !== modelState.gen) return null;
+    modelState.modelId = choice.modelId;
+    $("loadName").textContent = choice.modelId;
+    setModelStatus("Loading the model…");
+    var progress = function (report) {
+      if (gen === modelState.gen) setLoadProgress(report);
+    };
+    try {
+      var engine = await buildEngine(choice.modelId, progress,
+        gen);
+      if (gen !== modelState.gen) return null;
+      modelState.engine = engine;
+      modelState.status = "loaded";
+      setLoadProgress({ progress: 1 });
+      $("loadPct").textContent = "Loaded";
+      setModelStatus("Cycle Pending");
+      return engine;
+    } catch (firstError) {
+      if (gen !== modelState.gen) return null;
+      if (choice.tier === 0) {
+        /* The smaller named fallback: the first choice could not
+           load, so the 1.5B stands up instead, named on the bar. */
+        var smaller = await chooseModel(1);
+        if (gen !== modelState.gen) return null;
+        modelState.modelId = smaller.modelId;
+        $("loadName").textContent = smaller.modelId;
+        setLoadIdle();
+        try {
+          var engine2 = await buildEngine(smaller.modelId,
+            progress, gen);
+          if (gen !== modelState.gen) return null;
+          modelState.engine = engine2;
+          modelState.status = "loaded";
+          setLoadProgress({ progress: 1 });
+          $("loadPct").textContent = "Loaded";
+          setModelStatus("Cycle Pending");
+          return engine2;
+        } catch (secondError) { /* falls to the failure below */ }
+      }
+      if (gen !== modelState.gen) return null;
+      modelState.status = "failed";
+      setLoadFailed();
+      $("loadPct").textContent = modelState.modelId +
+        " - load failed";
+      setModelStatus(navigator.gpu ?
+        "The model did not load. Check the connection and press Try again." :
+        "This browser does not offer WebGPU, which the model needs. Try a browser that does.");
+      $("modelRetryBtn").hidden = false;
+      return null;
+    }
+  })();
+  return modelState.promise;
+}
+function stopModel() {
+  modelState.gen += 1;
+  if (modelState.worker) {
+    try { modelState.worker.terminate(); } catch (e) {}
+  }
+  modelState = { status: "idle", gen: modelState.gen,
+    worker: null, engine: null, modelId: "", promise: null };
+  setLoadIdle();
+  $("loadName").textContent = "Model";
+  $("loadPct").textContent = "Not loaded";
+}
+
+/* ---- showing the door ---- */
+function renderIdentity() {
+  if (!currentRecord) return;
+  $("pupNumber").textContent = currentRecord.label;
+  $("tokenCount").textContent = formatTokens(currentRecord.tokens);
+}
+function showDoor() {
+  renderIdentity();
+  $("statDevice").textContent = "Recognized";
+  $("statSensors").textContent = currentSensors;
+  $("statWake").textContent = currentWake;
+  $("statWork").textContent = REGISTRY_URL ? "Connecting" :
+    "Unavailable";
+  setRoad("public");
+  if ($("bootView")) $("bootView").hidden = true;
+  if ($("gateView")) $("gateView").hidden = true;
+  if ($("errorView")) $("errorView").hidden = true;
+  $("doorView").hidden = false;
+  /* The three roads start together and none waits on another:
+     the registry refresh, the local probe, and the model load.
+     The door already stands on the local identity record; the
+     registry's answer, when it lands, replaces the display. */
+  refreshFromRegistry(currentDeviceId);
+  startLocalProbe();
+  loadModel();
+}
+function showGate() {
+  $("doorView").hidden = true;
+  if ($("bootView")) $("bootView").hidden = true;
+  if ($("gateView")) $("gateView").hidden = false;
+}
+
+/* ---- a second tab on the same device: the identity store is
+   shared, so a balance the registry refreshed in one tab lands in
+   the other through the storage event; and an Exit in one tab
+   ends the session in the other, so no tab stands open on a
+   session that was closed. ---- */
+window.addEventListener("storage", function (event) {
+  if (event.key === SESSION_KEY && !event.newValue &&
+      sessionActive) {
+    stopModel();
+    stopLocalProbe();
+    releaseWakeHold();
+    sessionActive = false;
+    showGate();
+    return;
+  }
+  if (event.key === IDENTITY_KEY && sessionActive &&
+      currentDeviceId) {
+    var store = loadIdentityStore();
+    var rec = getLocalRecord(store, currentDeviceId);
+    if (rec) {
+      currentRecord = rec;
+      renderIdentity();
+    }
+  }
+});
+
+/* ---- boot: attach the handlers, then resume or show the gate.
+   The booted flag makes a doubled boot a no-op. Any failure here
+   hands the screen to the error surface. ---- */
+function boot() {
+  if (booted) return;
+  booted = true;
+
+  /* ---- the Accept: sensors and the wake hold are taken here,
+     inside the visitor's own action. The accepting flag and the
+     disabled button together make a double click one join. A
+     failure inside the Accept is answered on the gate itself, in
+     plain words, with the button live again — never a dead
+     button. ---- */
+  $("acceptBtn").addEventListener("click", async function () {
+    if (accepting) return;
+    accepting = true;
+    var btn = $("acceptBtn");
+    var errLine = $("gateError");
+    btn.disabled = true;
+    if (errLine) errLine.hidden = true;
+    try {
+      var store = loadIdentityStore();
+      var deviceId = await computeDeviceId(store);
+      var record = getLocalRecord(store, deviceId);
+      if (!record) {
+        var startTokens = 0;
+        if (!store.legacyAdopted) {
+          startTokens = legacyTokenBalance();
+          store.legacyAdopted = true;
+        }
+        var index = store.nextLocalIndex;
+        store.nextLocalIndex = index + 1;
+        saveIdentityStore(store);
+        record = putLocalRecord(store, deviceId, index,
+          startTokens);
+      }
+      currentDeviceId = deviceId;
+      currentRecord = record;
+      currentSensors = await requestSensorsAtAccept();
+      currentWake = await takeWakeHold();
+      sessionActive = true;
+      saveSession();
+      btn.disabled = false;
+      accepting = false;
+      showDoor();
+    } catch (e) {
+      btn.disabled = false;
+      accepting = false;
+      if (errLine) {
+        errLine.textContent =
+          "Something went wrong while opening the door. Please press Accept! again.";
+        errLine.hidden = false;
+      }
+    }
+  });
+
+  /* ---- the model retry: a failed load states itself and this
+     button runs the same load again ---- */
+  $("modelRetryBtn").addEventListener("click", function () {
+    if (modelState.status === "failed") {
+      modelState.status = "idle";
+      loadModel();
+    }
+  });
+
+  /* ---- the only exit: it ends the active session and clears
+     the resume state. The identity record and its balance are
+     NOT touched — the same device, returning, takes both back.
+     A load in flight is abandoned by generation, so its late
+     answer can never resurrect the door behind the gate. ---- */
+  $("exitBtn").addEventListener("click", function () {
+    stopModel();
+    stopLocalProbe();
+    releaseWakeHold();
+    sessionActive = false;
+    clearSession();
+    showGate();
+  });
+
+  /* ---- reopening: a saved session resumes the same Pup, no
+     re-Accept. A session whose identity record went missing
+     (a partial store) is rebuilt from the session's own
+     snapshot before it is trusted. ---- */
+  var session = loadSession();
+  if (session) {
+    var store = loadIdentityStore();
+    var record = getLocalRecord(store, session.deviceId);
+    if (!record && typeof session.index === "number" &&
+        isFinite(session.index)) {
+      record = putLocalRecord(store, session.deviceId,
+        session.index, session.tokens || 0);
+    }
+    if (record) {
+      currentDeviceId = session.deviceId;
+      currentRecord = record;
+      currentSensors = typeof session.sensors === "string" ?
+        session.sensors : "Unavailable";
+      currentWake = "Unavailable";
+      sessionActive = true;
+      showDoor();
+      takeWakeHold().then(function (w) {
+        currentWake = w;
+        $("statWake").textContent = w;
+        saveSession();
+      });
+    } else {
+      showGate();
+    }
+  } else {
+    showGate();
+  }
+
+  window.__trmDoorBooted = true;
+  if (window.__trmDoorTimer) clearTimeout(window.__trmDoorTimer);
+}
+
+try {
+  boot();
+} catch (e) {
+  showError();
+}
+</script>
